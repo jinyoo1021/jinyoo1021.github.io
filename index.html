@@ -1,131 +1,172 @@
----
-layout: default
----
-{% assign c = site.data.content %}
-{% assign first_name = c.name | split: " " | first %}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jin Yoo, a Computing Science student at the University of Alberta interested in backend development, cloud computing, and infrastructure engineering.">
+  <meta name="color-scheme" content="light dark">
+  <title>Jin Yoo · Computing Science</title>
+  <link rel="canonical" href="https://jinyoo1021.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/record.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="page">
+  <div class="page">
+    <div class="first-screen">
+      <header class="site-header">
+        <button class="theme-toggle glass" type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+        <nav class="site-nav glass" aria-label="Main navigation">
+          <a href="#top" aria-current="page">About</a>
+          <a href="#projects">Projects</a>
+          <a href="https://github.com/jinyoo1021">GitHub</a>
+          <a href="https://www.linkedin.com/in/jinyoo1021">LinkedIn</a>
+          <a href="mailto:yoojin021021@gmail.com">Contact</a>
+        </nav>
+      </header>
 
-  <!-- LEFT PANEL -->
-  <aside class="left-panel">
-    <div class="left-panel__inner">
-
-      <div class="left-panel__intro">
-        <h1 class="greeting"><span class="greeting__lead">Hello! I'm</span> <strong>{{ first_name }}</strong></h1>
-        <p class="role">{{ c.role }}</p>
-      </div>
-
-      <blockquote class="quote">
-        <p>{{ c.quote.text }}</p>
-        <cite>— {{ c.quote.author }}</cite>
-      </blockquote>
-
-    </div>
-
-    <!-- Pinned to bottom-left via position: absolute -->
-    <div class="social-links">
-      {% for link in c.contact.links %}
-      <a href="{{ link.url }}" class="social-link" target="_blank" rel="noopener">{{ link.label }}</a>
-      {% endfor %}
-    </div>
-  </aside>
-
-  <!-- RIGHT PANEL -->
-  <main class="right-panel">
-
-    <!-- Background -->
-    <div class="panel-section" data-section="background">
-      <div class="panel-section__header">
-        <span class="panel-section__label">background</span>
-      </div>
-      <div class="panel-section__content">
-        <div class="section-body">
-          {% for paragraph in c.about %}
-          <p>{{ paragraph }}</p>
-          {% endfor %}
-          {% if c.skills %}
-          <div class="skill-row">
-            {% for skill in c.skills %}
-            <span class="skill-chip">{{ skill }}</span>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
-      </div>
-    </div>
-
-    <!-- Education -->
-    <div class="panel-section" data-section="education">
-      <div class="panel-section__header">
-        <span class="panel-section__label">education</span>
-      </div>
-      <div class="panel-section__content">
-        <div class="section-body">
-          {% for job in c.education %}
-          <div class="exp-item">
-            <div class="exp-item__period">{{ job.period }}</div>
-            <div class="exp-item__body">
-              <div class="exp-item__title">{{ job.title }}</div>
-              <div class="exp-item__company">{{ job.company }}</div>
-              <ul class="exp-item__points">
-                {% for point in job.points %}
-                <li>{{ point }}</li>
-                {% endfor %}
+      <main id="main" class="intro" tabindex="-1">
+        <div class="intro-main">
+          <section class="profile" aria-label="About Jin Yoo">
+            <img class="portrait" src="assets/images/portrait.jpg" width="176" height="227" alt="Jin Yoo sitting by tall windows, looking down at a camera">
+            <div class="profile-text">
+              <h1>Jin Yoo</h1>
+              <p class="profile-status">Looking for an internship</p>
+              <p class="profile-degree">B.Sc. in Computing Science, specializing in AI</p>
+              <p class="profile-school"><a href="https://www.ualberta.ca/en/computing-science/index.html">University of Alberta</a></p>
+              <p class="profile-summary">I want to become an engineer whose services keep working when people depend on them. When something breaks, I want to understand why and write it down so it doesn’t happen twice.</p>
+              <h2>Interested in</h2>
+              <ul class="interests">
+                <li>Backend Development</li>
+                <li>Cloud Computing</li>
+                <li>Infrastructure Engineering</li>
               </ul>
+              <div class="profile-links">
+                <a class="glass" href="mailto:yoojin021021@gmail.com">yoojin021021@gmail.com</a>
+                <a class="glass" href="assets/resume/RESUME_JIN_YOO.pdf" target="_blank" rel="noopener">Resume</a>
+              </div>
             </div>
-          </div>
-          {% endfor %}
+          </section>
+
+          <section class="record-player" id="record-player" aria-label="Record player" hidden>
+            <div class="deck">
+              <div class="turntable">
+                <svg aria-hidden="true" viewBox="0 0 250 240">
+                  <circle cx="112" cy="126" r="111" fill="var(--lip)"/><circle cx="112" cy="124" r="110" fill="var(--p2)"/>
+                  <g class="disc">
+                    <circle cx="112" cy="124" r="106" fill="#1b1d22"/>
+                    <g fill="none" stroke="#30333b"><circle cx="112" cy="124" r="103"/><circle cx="112" cy="124" r="93"/><circle cx="112" cy="124" r="83"/><circle cx="112" cy="124" r="73"/><circle cx="112" cy="124" r="63"/><circle cx="112" cy="124" r="53"/><circle cx="112" cy="124" r="48"/><circle cx="112" cy="124" r="43"/></g>
+                    <g class="pits"></g>
+                    <circle cx="112" cy="124" r="38" fill="#c22a2a"/><circle cx="112" cy="124" r="33" fill="none" stroke="#fff" stroke-opacity=".35"/>
+                    <text class="disc-label" x="112" y="112" text-anchor="middle" fill="#fff" font-weight="600"></text>
+                    <circle cx="112" cy="124" r="4" fill="#f7f9fc"/>
+                  </g>
+                  <path d="M112 124L60 32A106 106 0 0 1 96 19zM112 124L164 216A106 106 0 0 1 128 229z" fill="#fff" opacity=".07"/>
+                </svg>
+                <button type="button" class="disc-button" aria-label="Play the record"></button>
+                <svg class="arm-layer" aria-hidden="true" viewBox="0 0 250 240">
+                  <circle cx="226" cy="36" r="19" fill="var(--lip)"/><circle cx="226" cy="34" r="18" fill="var(--p1)" stroke="var(--edge)"/>
+                  <g class="arm">
+                    <path d="M226 20V148" stroke="#8d97a6" stroke-width="5" stroke-linecap="round"/><path d="M225 20V148" stroke="#dfe5ee" stroke-width="1.6" stroke-linecap="round"/>
+                    <rect x="219" y="8" width="14" height="16" rx="4" fill="#3a3f49"/><rect x="220" y="142" width="12" height="22" rx="3" fill="#3a3f49"/><path d="M223 158h6" stroke="#ff8b7c" stroke-width="2"/>
+                  </g>
+                  <circle cx="226" cy="34" r="7" fill="#3a3f49"/>
+                </svg>
+              </div>
+              <div class="controls">
+                <div class="display">
+                  <div class="display-top"><span class="status" aria-live="polite">Ready</span><span class="rpm">33 rpm</span></div>
+                  <div class="dots" role="img"></div>
+                </div>
+                <div class="control-row">
+                  <input class="name" type="text" aria-label="Your name" placeholder="Your name" value="Jin" maxlength="12" autocomplete="off" spellcheck="false">
+                  <label class="knob">
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 46 46"><path d="M9.6 36.4A19 19 0 1 1 36.4 36.4" fill="none" stroke="var(--lip)" stroke-width="2" stroke-dasharray="1.5 4"/><circle cx="23" cy="24.5" r="15" fill="var(--lip)"/><circle cx="23" cy="23" r="15" fill="#2a2d34"/><path class="knob-mark" d="M23 10v7" stroke="#ff8b7c" stroke-width="2.6" stroke-linecap="round"/></svg>
+                    <span class="knob-text">Volume<br><span class="volume-value">70</span></span>
+                    <input class="volume" type="range" min="0" max="100" step="5" value="70" autocomplete="off" aria-label="Volume">
+                  </label>
+                </div>
+                <div class="control-row keys">
+                  <button type="button" class="key key-play">Play</button>
+                  <button type="button" class="key key-speed" aria-label="Speed 33 rpm, switch to 45"><span>33</span><span class="slash">/</span><span>45</span></button>
+                </div>
+              </div>
+            </div>
+            <p class="hint">Every dot is a note. Press Play, or drag the record to scratch it.</p>
+          </section>
         </div>
-      </div>
+
+        <a class="overview" href="#projects" aria-label="See projects: Pillly and Ollama PDF RAG">
+          <span class="overview-art art-pillly">
+            <img src="assets/images/pillly-home.jpg" alt="">
+            <img src="assets/images/pillly-history.jpg" alt="">
+          </span>
+          <span class="overview-text"><strong>Pillly</strong><br>A medication reminder that lets you log a dose from the notification.</span>
+          <span class="overview-art art-rag"><span class="answer">Who does the Labor Standards Act cover?<br><span class="source">Source: Labor Standards Act, pp.1–2</span></span></span>
+          <span class="overview-text"><strong>Ollama PDF RAG</strong><br>A chatbot for Korean PDFs that runs on your own computer.</span>
+        </a>
+      </main>
     </div>
 
-    <!-- Projects -->
-    <div class="panel-section" data-section="projects">
-      <div class="panel-section__header">
-        <span class="panel-section__label">projects</span>
-      </div>
-      <div class="panel-section__content">
-        <div class="section-body section-body--grid">
-          {% for project in c.projects %}
-          <div class="proj-card">
-            <div class="proj-card__title">{{ project.title }}</div>
-            <p class="proj-card__desc">{{ project.description }}</p>
-            {% if project.tags %}
-            <div class="proj-card__tags">
-              {% for tag in project.tags %}
-              <span class="skill-chip">{{ tag }}</span>
-              {% endfor %}
-            </div>
-            {% endif %}
-            {% if project.link %}
-            <a class="proj-card__link" href="{{ project.link }}" target="_blank" rel="noopener">{{ project.link_label | default: "View" }} →</a>
-            {% endif %}
+    <section id="projects" class="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-art art-pillly">
+            <img src="assets/images/pillly-meds.jpg" alt="Pillly medication list" loading="lazy">
+            <img src="assets/images/pillly-add.jpg" alt="Pillly form for adding a medication and its reminder time" loading="lazy">
+            <img src="assets/images/pillly-stats.jpg" alt="Pillly weekly statistics" loading="lazy">
           </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-
-    <!-- Interested In -->
-    <div class="panel-section" data-section="interested">
-      <div class="panel-section__header">
-        <span class="panel-section__label">interested in...</span>
-      </div>
-      <div class="panel-section__content">
-        <div class="section-body">
-          {% if c.interests %}
-          <div class="interest-list">
-            {% for item in c.interests %}
-            <div class="interest-item">
-              <div class="interest-item__name">{{ item.name }}</div>
-              <div class="interest-item__detail">{{ item.detail }}</div>
+          <div class="project-text">
+            <h3>Pillly</h3>
+            <p>A reminder app for people who forget their medication. When a dose is due, you can mark it taken or skipped from the lock screen without opening the app.</p>
+            <h4>What I built</h4>
+            <p>A FastAPI backend with 20 endpoints and a 13-screen Flutter app for iOS and Android. Saving a medication schedules a QStash job, which calls the server at dose time to send the notification.</p>
+            <h4>What went wrong</h4>
+            <p>I ran everything on free plans instead of paying an estimated $196–250 a month for AWS. The server slept after 15 idle minutes and took 20–30 seconds to wake up, so reminders could arrive late.</p>
+            <h4>What I’d do first next time</h4>
+            <p>Get one real reminder to arrive on time on a real phone, then build the rest of the app around it.</p>
+            <p class="project-stack">FastAPI, Flutter, Supabase, QStash</p>
+            <div class="project-links">
+              <a href="https://github.com/jinyoo1021/pillly" aria-label="Pillly on GitHub">GitHub</a>
+              <a href="https://github.com/jinyoo1021/pillly#why-did-this-fail">Postmortem</a>
             </div>
-            {% endfor %}
           </div>
-          {% endif %}
-        </div>
-      </div>
-    </div>
+        </article>
 
-  </main>
-</div>
+        <article class="project">
+          <div class="project-art art-rag"><span>Article 12</span><span class="not-equal" role="img" aria-label="is not">≠</span><span>p.12</span></div>
+          <div class="project-text">
+            <h3>Ollama PDF RAG</h3>
+            <p>A chatbot that answers questions about Korean PDFs and shows the page each answer came from. It runs on your own computer, so private documents never leave it.</p>
+            <h4>What I built</h4>
+            <p>A search that combines Korean keyword matching with vector search, weighted 40 to 60, and passes the best passages to a local model. It works from the command line or in a browser.</p>
+            <h4>What went wrong</h4>
+            <p>The model made up its own citations, such as reading Article 12 as page 12. I now remove whatever it cites and add the document name and page from the passages that were retrieved.</p>
+            <h4>How I check it</h4>
+            <p>Scripts score the search and the citations without running the model, so I can compare settings such as passage length.</p>
+            <p class="project-stack">Python, Ollama, Chroma, Chainlit</p>
+            <div class="project-links">
+              <a href="https://github.com/jinyoo1021/ollama_RAG" aria-label="Ollama PDF RAG on GitHub">GitHub</a>
+              <a href="https://github.com/jinyoo1021/ollama_RAG/blob/HEAD/DEVELOPMENT_LOG.md">Development log</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Jin Yoo</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+</body>
+</html>
