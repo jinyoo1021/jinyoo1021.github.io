@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>.j{fill:#22252a}.d{fill:#c22a2a}@media (prefers-color-scheme:dark){.j{fill:#ececea}.d{fill:#e8504a}}</style>
+  <path class="j" d="M10.82 30Q6.52 30 4.04 27.75Q1.57 25.49 1.57 21.32V19.71H7.22V21.41Q7.22 23.4 8.2 24.42Q9.17 25.44 10.82 25.44Q12.47 25.44 13.44 24.42Q14.4 23.4 14.4 21.4V2H20V21.3Q20 25.49 17.55 27.75Q15.1 30 10.82 30Z"/><circle class="d" cx="27" cy="27" r="3"/>
+</svg>
